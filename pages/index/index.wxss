@@ -1,0 +1,162 @@
+/* pages/index/index.wxss - 邀请着陆页样式 */
+
+.page {
+  min-height: 100vh;
+  background-color: #FAF6F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #E8DFD4;
+  border-top-color: #C4956A;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 加入圈子弹窗遮罩 */
+.join-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 60rpx;
+}
+
+/* 弹窗主体 */
+.join-modal {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 56rpx 48rpx 44rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 弹窗图标 — 小时钟 */
+.join-modal-icon {
+  margin-bottom: 28rpx;
+}
+
+.join-modal-clock {
+  position: relative;
+  width: 88rpx;
+  height: 88rpx;
+}
+
+.join-clock-circle {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  border: 5rpx solid #C4956A;
+  box-sizing: border-box;
+}
+
+.join-clock-hand {
+  position: absolute;
+  background: #C4956A;
+  border-radius: 3rpx;
+  transform-origin: bottom center;
+  left: 50%;
+}
+
+.join-clock-hand--h {
+  width: 4rpx;
+  height: 24rpx;
+  top: 22rpx;
+  margin-left: -2rpx;
+  transform: rotate(-30deg);
+}
+
+.join-clock-hand--m {
+  width: 3rpx;
+  height: 34rpx;
+  top: 12rpx;
+  margin-left: -1.5rpx;
+  transform: rotate(60deg);
+}
+
+.join-modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.join-modal-desc {
+  font-size: 30rpx;
+  color: #666666;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 8rpx;
+}
+
+.join-modal-hint {
+  font-size: 24rpx;
+  color: #BBBBBB;
+  margin-bottom: 40rpx;
+}
+
+/* 弹窗按钮 */
+.join-modal-btns {
+  display: flex;
+  width: 100%;
+  gap: 20rpx;
+}
+
+.join-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.join-btn--skip {
+  background: #F0EBE4;
+  color: #7A5E3E;
+}
+
+.join-btn--skip:active {
+  background: #E8DFD4;
+}
+
+.join-btn--confirm {
+  background: linear-gradient(135deg, #C4956A 0%, #A67C52 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(196, 149, 106, 0.3);
+}
+
+.join-btn--confirm:active {
+  opacity: 0.85;
+}

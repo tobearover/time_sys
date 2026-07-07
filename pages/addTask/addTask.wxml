@@ -1,0 +1,123 @@
+<!--pages/addTask/addTask.wxml - 添加/编辑时间槽-->
+<view class="page">
+  <!-- 顶部状态栏安全区 -->
+  <safe-area top="{{true}}" bottom="{{false}}"></safe-area>
+
+  <!-- 顶部栏 -->
+  <view class="top-section" style="padding-top:{{headerOffset}}px;">
+    <view class="top-bar">
+      <text class="btn-cancel" bindtap="onCancel">取消</text>
+      <text class="top-bar-title">{{isEdit ? '编辑日程' : '添加日程'}}</text>
+      <view class="top-bar-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 表单主体 -->
+  <view class="form-body">
+
+    <!-- 活动名称 -->
+    <view class="row">
+      <text class="row-label">名称</text>
+      <input class="row-input" placeholder="输入活动名称" value="{{title}}"
+        bindinput="onTitleInput" maxlength="20" />
+      <text class="row-icon">{{icon}}</text>
+    </view>
+
+    <!-- 使用模板（仅新增模式） -->
+    <view class="template-row" wx:if="{{!isEdit && templates.length > 0}}" bindtap="onUseTemplate">
+      <text class="template-row-icon">📋</text>
+      <text class="template-row-text">使用模板</text>
+      <text class="template-row-count">{{templates.length}}个</text>
+      <text class="template-row-arrow">›</text>
+    </view>
+
+    <!-- 时间段 -->
+    <view class="row">
+      <text class="row-label">时间</text>
+      <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+        <view class="time-btn">{{startTime}}</view>
+      </picker>
+      <text class="time-sep">至</text>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="time-btn">{{endTime}}</view>
+      </picker>
+    </view>
+
+    <!-- 分类 -->
+    <view class="row category-row">
+      <text class="row-label">分类</text>
+      <scroll-view class="category-tags" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="cat-tag {{selectedCategory===item.key?'cat-tag--active':''}}"
+          wx:for="{{categoryList}}" wx:key="key"
+          bindtap="onSelectCategory" data-key="{{item.key}}"
+          style="--tag-color:{{item.color}}">
+          <view class="cat-tag-dot" style="background:{{item.color}}"></view>
+          <text class="cat-tag-text">{{item.label}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="row">
+      <text class="row-label">备注</text>
+      <input class="row-input row-input--muted" placeholder="可选备注" value="{{note}}"
+        bindinput="onNoteInput" maxlength="50" />
+    </view>
+
+    <!-- 子任务 -->
+    <view class="subtask-section">
+      <view class="subtask-header">
+        <text class="row-label">子任务</text>
+        <text class="subtask-count" wx:if="{{subtasks.length > 0}}">{{subtasksDone}}/{{subtasks.length}}</text>
+      </view>
+      <view class="subtask-list" wx:if="{{subtasks.length > 0}}">
+        <view class="subtask-item" wx:for="{{subtasks}}" wx:key="index">
+          <view class="subtask-check {{item.done?'subtask-check--done':''}}" bindtap="onToggleSubtask" data-idx="{{index}}">
+            <text wx:if="{{item.done}}">✓</text>
+          </view>
+          <text class="subtask-title {{item.done?'subtask-title--done':''}}">{{item.title}}</text>
+          <view class="subtask-del" bindtap="onDeleteSubtask" data-idx="{{index}}">×</view>
+        </view>
+      </view>
+      <view class="subtask-add">
+        <input class="subtask-input" placeholder="添加子任务，回车确认" value="{{newSubtask}}"
+          bindinput="onSubtaskInput" bindconfirm="onAddSubtask" maxlength="30" confirm-type="done" />
+      </view>
+    </view>
+
+    <!-- 开关选项 -->
+    <view class="switches">
+      <view class="switch-row">
+        <text>对方可见</text>
+        <switch checked="{{isVisible}}" bindchange="onVisibilityChange" color="#C4956A" />
+      </view>
+      <view class="switch-row">
+        <text>保存为模板</text>
+        <switch checked="{{saveAsTemplate}}" bindchange="onSaveTemplateChange" color="#C4956A" />
+      </view>
+    </view>
+
+    <!-- 删除 -->
+    <view class="delete-area" wx:if="{{isEdit}}">
+      <text class="btn-delete" bindtap="onDelete">删除此日程</text>
+    </view>
+
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-bar-inner">
+      <view class="btn-bottom-cancel" bindtap="onCancel">取消</view>
+      <view class="btn-bottom-save" bindtap="onSave">
+        <text wx:if="{{loading}}" class="btn-loading">保存中...</text>
+        <text wx:else>保存</text>
+      </view>
+    </view>
+    <safe-area top="{{false}}" bottom="{{true}}"></safe-area>
+  </view>
+
+  <!-- loading 遮罩 -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+  </view>
+</view>

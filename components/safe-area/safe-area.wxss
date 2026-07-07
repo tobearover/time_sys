@@ -1,0 +1,11 @@
+/* SafeArea 组件样式 */
+.safe-top {
+  width: 100%;
+  background: inherit;
+}
+
+.safe-bottom {
+  width: 100%;
+  background: inherit;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}

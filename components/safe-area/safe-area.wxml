@@ -1,0 +1,7 @@
+<!-- SafeArea 组件 -->
+<view class="safe-area">
+  <!-- 顶部安全区（状态栏高度 + 胶囊区域） -->
+  <view class="safe-top" style="height: {{safeTop}}px;" wx:if="{{top}}"></view>
+  <!-- 底部安全区（Home Indicator） -->
+  <view class="safe-bottom" wx:if="{{bottom}}"></view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "safe-area": "/components/safe-area/safe-area"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black"
+}

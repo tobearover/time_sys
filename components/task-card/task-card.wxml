@@ -1,0 +1,11 @@
+<!-- TaskCard 日程卡片组件 -->
+<view class="task-card" style="background-color: {{bgColor}};" bindtap="onTap">
+  <view class="task-content">
+    <text class="task-icon">{{icon}}</text>
+    <text class="task-title">{{title}}</text>
+  </view>
+  <text class="task-time">{{startTime}}-{{endTime}}</text>
+  <view class="task-note" wx:if="{{note}}">
+    <text class="note-text">{{note}}</text>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "getMonthTasks",
+  "version": "1.0.0",
+  "description": "获取某月所有有任务的日期（供日历圆点标记）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

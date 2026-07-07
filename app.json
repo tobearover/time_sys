@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/timeline/timeline",
+    "pages/calendar/calendar",
+    "pages/tasks/tasks",
+    "pages/profile/profile",
+    "pages/addTask/addTask",
+    "pages/index/index",
+    "pages/categories/categories"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FAF6F0",
+    "navigationBarTitleText": "时间同步",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF6F0"
+  },
+  "tabBar": {
+    "color": "#B8A08A",
+    "selectedColor": "#4A3020",
+    "backgroundColor": "#FAF6F0",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/timeline/timeline",
+        "text": "今天",
+        "iconPath": "images/tab-today.png",
+        "selectedIconPath": "images/tab-today-active.png"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日历",
+        "iconPath": "images/tab-calendar.png",
+        "selectedIconPath": "images/tab-calendar-active.png"
+      },
+      {
+        "pagePath": "pages/tasks/tasks",
+        "text": "代办",
+        "iconPath": "images/tab-tasks.png",
+        "selectedIconPath": "images/tab-tasks-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我们",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

@@ -1,0 +1,249 @@
+/* pages/categories/categories.wxss - 分类与颜色管理（奶油风） */
+
+page { background: #FAF6F0; }
+
+.page {
+  min-height: 100vh;
+  background: #FAF6F0;
+}
+
+/* 顶部栏 */
+.top-section {
+  width: 100%;
+  background: #FFFFFF;
+  padding-bottom: 0;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14rpx 28rpx 18rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #EDE4D8;
+}
+
+.btn-back {
+  font-size: 28rpx;
+  color: #C4956A;
+  padding: 12rpx 24rpx 12rpx 0;
+  font-weight: 500;
+}
+
+.top-bar-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.top-bar-placeholder {
+  width: 100rpx;
+}
+
+/* 分类列表 */
+.cat-list {
+  padding: 20rpx 28rpx;
+}
+
+.cat-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx 20rpx;
+  margin-bottom: 12rpx;
+  border: 1rpx solid #F0EBE4;
+}
+
+.cat-color-circle {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.cat-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.cat-label {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+  flex: 1;
+}
+
+.cat-badge {
+  font-size: 20rpx;
+  color: #999999;
+  background: #F5F0EA;
+  padding: 4rpx 14rpx;
+  border-radius: 9999rpx;
+  margin-right: 12rpx;
+}
+
+.cat-badge--custom {
+  color: #C4956A;
+  background: #F5EBE0;
+}
+
+.cat-arrow {
+  font-size: 28rpx;
+  color: #CCCCCC;
+}
+
+/* 添加按钮 */
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24rpx 28rpx;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  border: 2rpx dashed #EDE4D8;
+}
+
+.add-icon {
+  font-size: 36rpx;
+  color: #C4956A;
+  margin-right: 12rpx;
+  font-weight: 600;
+}
+
+.add-text {
+  font-size: 28rpx;
+  color: #C4956A;
+  font-weight: 500;
+}
+
+/* ===== 编辑/添加弹窗 ===== */
+.edit-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.edit-modal {
+  width: 620rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.edit-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.edit-section-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+/* 颜色选择网格 */
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.color-cell {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 3rpx solid transparent;
+}
+
+.color-cell--active {
+  border-color: #7A5E3E;
+}
+
+.color-dot {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+}
+
+.color-check {
+  position: absolute;
+  font-size: 20rpx;
+  color: #4A3020;
+  font-weight: 700;
+}
+
+/* 名称编辑 */
+.edit-name-row {
+  margin-bottom: 28rpx;
+}
+
+.edit-name-input {
+  font-size: 28rpx;
+  color: #333333;
+  padding: 16rpx 20rpx;
+  background: #F5F0EA;
+  border-radius: 12rpx;
+  margin-top: 8rpx;
+}
+
+.add-name-input {
+  margin-bottom: 20rpx;
+}
+
+/* 操作按钮 */
+.edit-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.edit-btn {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.edit-btn--cancel {
+  background: #F5F0EA;
+  color: #999999;
+}
+
+.edit-btn--save {
+  background: #C4956A;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* 删除按钮 */
+.edit-delete {
+  text-align: center;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0EBE4;
+}
+
+.edit-delete-text {
+  font-size: 24rpx;
+  color: #E67E82;
+}

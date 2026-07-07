@@ -1,0 +1,9 @@
+{
+  "name": "joinGroupById",
+  "version": "1.0.0",
+  "description": "通过 group_id 直接加入圈子（分享链接流程）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

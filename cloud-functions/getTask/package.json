@@ -1,0 +1,9 @@
+{
+  "name": "getTask",
+  "version": "1.0.0",
+  "description": "根据 task_id 获取单个任务详情",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

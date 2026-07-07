@@ -1,0 +1,28 @@
+<!--pages/index/index.wxml - 邀请着陆页-->
+<view class="page">
+  <!-- 加载中提示 -->
+  <view class="loading-state" wx:if="{{!showJoinModal}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载...</text>
+  </view>
+
+  <!-- 加入圈子确认弹窗 -->
+  <view class="join-modal-mask" wx:if="{{showJoinModal}}" bindtap="onSkipJoin">
+    <view class="join-modal" catchtap="">
+      <view class="join-modal-icon">
+        <view class="join-modal-clock">
+          <view class="join-clock-circle"></view>
+          <view class="join-clock-hand join-clock-hand--h"></view>
+          <view class="join-clock-hand join-clock-hand--m"></view>
+        </view>
+      </view>
+      <text class="join-modal-title">圈子邀请</text>
+      <text class="join-modal-desc">{{inviterName}} 邀请你加入TA的圈子</text>
+      <text class="join-modal-hint">加入后可同步彼此的时间安排</text>
+      <view class="join-modal-btns">
+        <view class="join-btn join-btn--skip" bindtap="onSkipJoin">暂不</view>
+        <view class="join-btn join-btn--confirm" bindtap="onConfirmJoin">加入圈子</view>
+      </view>
+    </view>
+  </view>
+</view>

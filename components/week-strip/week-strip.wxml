@@ -1,0 +1,14 @@
+<!-- WeekStrip 周视图组件 -->
+<view class="week-strip">
+  <view class="week-item {{item.date === currentDate ? 'active' : ''}}" 
+        wx:for="{{days}}" 
+        wx:key="date"
+        bindtap="onSelect"
+        data-date="{{item.date}}">
+    <text class="week-label">{{item.weekLabel}}</text>
+    <text class="week-date">{{item.day}}</text>
+    <view class="week-dots" wx:if="{{item.hasEvent}}">
+      <view class="dot"></view>
+    </view>
+  </view>
+</view>

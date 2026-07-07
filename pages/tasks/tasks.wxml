@@ -1,0 +1,66 @@
+<!--pages/tasks/tasks.wxml - 代办页面-->
+<view class="page">
+  <view class="header">
+    <text class="title">代办</text>
+    <text class="subtitle">今天还有 {{undoneCount}} 件未完成</text>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="filter-bar" scroll-x>
+    <view class="filter-item {{currentFilter==='all'?'filter-item--active':''}}"
+      bindtap="onFilter" data-type="all">全部</view>
+    <view class="filter-item {{currentFilter===item.key?'filter-item--active':''}}"
+      wx:for="{{categoryList}}" wx:key="key"
+      bindtap="onFilter" data-type="{{item.key}}">
+      <view class="filter-dot" style="background:{{item.color}}"></view>
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 任务列表 -->
+  <view class="task-list" wx:if="{{filteredTasks.length > 0}}">
+    <view class="task-item {{item.is_done?'task-item--done':''}}"
+      wx:for="{{filteredTasks}}" wx:key="_id"
+      bindtap="onTaskTap" data-id="{{item._id}}">
+      <view class="task-check" bindtap="onToggleDone" data-id="{{item._id}}" catchtap="onToggleDone">
+        <text wx:if="{{item.is_done}}">✓</text>
+      </view>
+      <view class="task-body">
+        <text class="task-title {{item.is_done?'task-title--done':''}}">{{item.title}}</text>
+        <text class="task-meta">{{item.start_time}}–{{item.end_time}} · {{item.categoryLabel}}</text>
+        <!-- 子任务进度（可展开） -->
+        <view class="sub-progress" wx:if="{{item.subtasks && item.subtasks.length > 0}}" bindtap="onToggleSubtaskList" data-id="{{item._id}}">
+          <text class="sub-text">{{item.doneSubCount}}/{{item.subtasks.length}} 子任务</text>
+          <view class="sub-bar">
+            <view class="sub-bar-fill" style="width:{{item.subProgress}}%"></view>
+          </view>
+          <text class="sub-expand">{{item.showSubtasks ? '收起' : '展开'}}</text>
+        </view>
+        <!-- 子任务列表（展开时显示） -->
+        <view class="subtask-list" wx:if="{{item.showSubtasks && item.subtasks.length > 0}}">
+          <view class="subtask-row" wx:for="{{item.subtasks}}" wx:for-item="sub" wx:for-index="sidx" wx:key="index">
+            <view class="subtask-check {{sub.done?'subtask-check--done':''}}" catchtap="onToggleSubtaskDone" data-id="{{item._id}}" data-sidx="{{sidx}}">
+              <text wx:if="{{sub.done}}">✓</text>
+            </view>
+            <text class="subtask-label {{sub.done?'subtask-label--done':''}}">{{sub.title}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="task-color" style="background:{{item.color}}"></view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{filteredTasks.length === 0 && !loading}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无代办事项</text>
+    <text class="empty-hint">点击 + 添加今日计划</text>
+  </view>
+
+  <!-- 添加按钮 FAB -->
+  <view class="fab-add" bindtap="onAddTask">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <safe-area top="{{false}}" bottom="{{true}}"></safe-area>
+</view>

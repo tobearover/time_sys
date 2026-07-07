@@ -1,0 +1,114 @@
+<!-- 今天页面 - 时间轴视图（使用组件） -->
+<view class="page">
+  <!-- 顶部状态栏安全区 -->
+  <safe-area top="{{true}}" bottom="{{false}}"></safe-area>
+
+  <!-- 顶部栏：时间同步 -->
+  <view class="header" style="padding-top:{{headerOffset}}px;">
+    <text class="page-title">时间同步</text>
+  </view>
+
+  <!-- 切换按钮：只看我/看两个人 -->
+  <view class="view-toggle-wrap">
+    <view class="view-toggle">
+      <view class="toggle-btn {{viewMode === 'me' ? 'active' : ''}}" bindtap="switchView" data-mode="me">
+        <text>只看我</text>
+      </view>
+      <view class="toggle-btn {{viewMode === 'both' ? 'active' : ''}}" bindtap="switchView" data-mode="both">
+        <text>看两个人</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 周视图（使用 WeekStrip 组件） -->
+  <week-strip days="{{weekDays}}" currentDate="{{currentDate}}" bind:select="onWeekSelect"></week-strip>
+
+  <!-- 日期标题 -->
+  <view class="date-title">
+    <view class="date-nav">
+      <text class="month">{{month}}月</text>
+      <text class="year">{{year}}</text>
+    </view>
+    <text class="weekday">{{currentWeekday}}·{{month}}月{{day}}日</text>
+    <text class="sub-info">共{{totalEvents}}个日程</text>
+  </view>
+
+  <!-- 时间轴主体 -->
+  <scroll-view class="timeline-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}">
+    <view class="timeline-container">
+      <!-- 用户标签栏 -->
+      <view class="user-header">
+        <view class="user-label">
+          <view class="avatar me">{{userInitials.me}}</view>
+          <text class="uname">{{meName}}</text>
+          <text class="utz">{{myTimezone}}</text>
+        </view>
+        <view class="user-label" wx:if="{{viewMode === 'both' && hasPartner}}">
+          <view class="avatar partner">{{userInitials.partner}}</view>
+          <text class="uname">{{partnerName}}</text>
+          <text class="utz">{{partnerTimezone}}</text>
+        </view>
+        <view class="user-label no-partner" wx:if="{{viewMode === 'both' && !hasPartner}}">
+        </view>
+      </view>
+
+      <!-- 时间轴网格 -->
+      <view class="timeline-grid" style="height: {{timelineTotalHeight}}rpx;">
+        <!-- 左侧时间刻度 -->
+        <view class="time-scale">
+          <view class="time-mark" wx:for="{{timeMarks}}" wx:key="*this" style="top: {{item * HOUR_HEIGHT}}rpx;">
+            <text class="time-num">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 中轴竖线（只看两人时显示） -->
+        <view class="axis-line" wx:if="{{viewMode === 'both'}}"></view>
+
+        <!-- 网格横线 -->
+        <view class="grid-lines">
+          <view class="grid-hline" wx:for="{{timeMarks}}" wx:key="*this" style="top: {{item * HOUR_HEIGHT}}rpx;"></view>
+        </view>
+
+        <!-- NOW 线 -->
+        <view class="now-line" style="top: {{nowLineTop}}rpx;" wx:if="{{nowLineTop >= 0}}">
+          <view class="now-dot"></view>
+          <view class="now-label">NOW</view>
+        </view>
+
+        <!-- 我的任务栏（使用 TaskCard 组件） -->
+        <view class="task-column me-column">
+          <view wx:for="{{myTasks}}" wx:key="_id"
+                style="position:absolute; left:6rpx; right:6rpx; top:{{item.top}}rpx; height:{{item.height}}rpx;">
+            <task-card title="{{item.title}}" icon="{{item.icon}}"
+                       startTime="{{item.start_time}}" endTime="{{item.end_time}}"
+                       note="{{item.note}}" bgColor="{{item.color}}"
+                       taskId="{{item._id}}" bind:tap="onEditTask">
+            </task-card>
+          </view>
+        </view>
+
+        <!-- TA的任务栏 -->
+        <view class="task-column partner-column" wx:if="{{viewMode === 'both'}}">
+          <block wx:if="{{hasPartner}}">
+            <view wx:for="{{partnerTasks}}" wx:key="_id"
+                  style="position:absolute; left:6rpx; right:6rpx; top:{{item.top}}rpx; height:{{item.height}}rpx;">
+              <task-card title="{{item.title}}" icon="{{item.icon}}"
+                         startTime="{{item.start_time}}" endTime="{{item.end_time}}"
+                         note="{{item.note}}" bgColor="{{item.color}}"
+                         taskId="{{item._id}}" bind:tap="onEditTask">
+              </task-card>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部安全区 -->
+  <safe-area top="{{false}}" bottom="{{true}}"></safe-area>
+
+  <!-- 添加按钮 FAB -->
+  <view class="fab-add" bindtap="onAddTask">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

@@ -1,0 +1,97 @@
+<!--pages/categories/categories.wxml - 分类与颜色管理-->
+<view class="page">
+  <!-- 顶部状态栏安全区 -->
+  <safe-area top="{{true}}" bottom="{{false}}"></safe-area>
+
+  <!-- 顶部栏 -->
+  <view class="top-section" style="padding-top:{{headerOffset}}px;">
+    <view class="top-bar">
+      <text class="btn-back" bindtap="onBack">‹ 返回</text>
+      <text class="top-bar-title">分类与颜色</text>
+      <view class="top-bar-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 分类列表 -->
+  <view class="cat-list">
+    <view class="cat-item" wx:for="{{categories}}" wx:key="key" bindtap="onEditCategory" data-index="{{index}}">
+      <view class="cat-color-circle" style="background:{{item.color}}"></view>
+      <text class="cat-icon">{{item.icon}}</text>
+      <text class="cat-label">{{item.label}}</text>
+      <text class="cat-badge" wx:if="{{item.isDefault}}">默认</text>
+      <text class="cat-badge cat-badge--custom" wx:else>自定义</text>
+      <text class="cat-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 添加自定义分类 -->
+  <view class="add-btn" bindtap="onAddCategory">
+    <text class="add-icon">＋</text>
+    <text class="add-text">添加自定义分类</text>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="edit-mask" wx:if="{{showEditModal}}" bindtap="onCloseEdit">
+    <view class="edit-modal" catchtap="">
+      <text class="edit-title">编辑分类</text>
+
+      <!-- 颜色选择 -->
+      <text class="edit-section-label">选择颜色</text>
+      <view class="color-grid">
+        <view class="color-cell {{editingColor===item?'color-cell--active':''}}"
+          wx:for="{{colorPalette}}" wx:key="*this"
+          bindtap="onSelectColor" data-color="{{item}}">
+          <view class="color-dot" style="background:{{item}}"></view>
+          <view class="color-check" wx:if="{{editingColor===item}}">✓</view>
+        </view>
+      </view>
+
+      <!-- 名称编辑（仅自定义分类可改名） -->
+      <view class="edit-name-row" wx:if="{{!editingIsDefault}}">
+        <text class="edit-section-label">分类名称</text>
+        <input class="edit-name-input" value="{{editingLabel}}" bindinput="onEditLabelInput" maxlength="6" placeholder="输入分类名" />
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="edit-btns">
+        <view class="edit-btn edit-btn--cancel" bindtap="onCloseEdit">取消</view>
+        <view class="edit-btn edit-btn--save" bindtap="onSaveEdit">保存</view>
+      </view>
+
+      <!-- 删除按钮（仅自定义分类） -->
+      <view class="edit-delete" wx:if="{{!editingIsDefault}}" bindtap="onDeleteCategory">
+        <text class="edit-delete-text">删除此分类</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加弹窗 -->
+  <view class="edit-mask" wx:if="{{showAddModal}}" bindtap="onCloseAdd">
+    <view class="edit-modal" catchtap="">
+      <text class="edit-title">添加分类</text>
+
+      <!-- 名称 -->
+      <text class="edit-section-label">分类名称</text>
+      <input class="edit-name-input add-name-input" value="{{newLabel}}" bindinput="onNewLabelInput" maxlength="6" placeholder="如：出行、休闲" />
+
+      <!-- 颜色选择 -->
+      <text class="edit-section-label">选择颜色</text>
+      <view class="color-grid">
+        <view class="color-cell {{newColor===item?'color-cell--active':''}}"
+          wx:for="{{colorPalette}}" wx:key="*this"
+          bindtap="onSelectNewColor" data-color="{{item}}">
+          <view class="color-dot" style="background:{{item}}"></view>
+          <view class="color-check" wx:if="{{newColor===item}}">✓</view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="edit-btns">
+        <view class="edit-btn edit-btn--cancel" bindtap="onCloseAdd">取消</view>
+        <view class="edit-btn edit-btn--save" bindtap="onSaveAdd">添加</view>
+      </view>
+    </view>
+  </view>
+
+  <safe-area top="{{false}}" bottom="{{true}}"></safe-area>
+</view>

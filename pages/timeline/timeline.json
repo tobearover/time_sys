@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "时间同步",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "safe-area": "../../components/safe-area/safe-area",
+    "week-strip": "../../components/week-strip/week-strip",
+    "task-card": "../../components/task-card/task-card"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "代办",
+  "usingComponents": {
+    "safe-area": "../../components/safe-area/safe-area"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "safe-area": "../../components/safe-area/safe-area"
+  }
+}

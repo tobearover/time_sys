@@ -1,0 +1,16 @@
+{
+  "name": "timesync-app",
+  "version": "1.0.0",
+  "description": "时间同步 Mini Program",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.29.2"
+  }
+}
